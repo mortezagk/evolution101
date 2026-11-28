@@ -32,6 +32,7 @@ pip install -r requirements.txt
 pelican content                        # build into _build/
 pelican content --listen --autoreload  # preview at localhost:8000
 python scripts/check_links.py _build   # check internal links (CI does too)
+uvx ruff check                         # lint the Python (CI does too)
 ```
 
 - `content/chapters/NNN-*.md`: one page each (chapter digit, then position; `x00` is the cover). The address comes from `Slug`, e.g. `evo101/chapter-4/cospeciation/`.
