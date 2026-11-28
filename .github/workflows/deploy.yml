@@ -42,6 +42,9 @@ jobs:
       - name: Check Python formatting
         run: uv run ruff format --check
 
+      - name: Type-check Python with ty
+        run: uv run ty check
+
       - name: Build site with Pelican
         run: |
           rm -rf _build

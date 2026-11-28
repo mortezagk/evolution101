@@ -33,6 +33,7 @@ uv run pelican content --listen --autoreload  # preview at localhost:8000
 uv run python scripts/check_links.py _build   # check internal links (CI does too)
 uv run ruff check                             # lint the Python (CI does too)
 uv run ruff format                            # format the Python (CI checks it)
+uv run ty check                               # type-check the Python (CI does too)
 ```
 
 - Dependencies: `pyproject.toml` lists them and `uv.lock` pins them; change them with `uv add` or `uv lock --upgrade-package <name>`.
