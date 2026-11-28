@@ -28,7 +28,7 @@ jobs:
 
       # Python from .python-version, packages from uv.lock.
       - name: Set up uv
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.0
         with:
           enable-cache: true
 
