@@ -27,15 +27,17 @@ from urllib.parse import urlsplit
 
 # Browser-like headers, as the page's own image requests would send.
 HEADERS = {
-    'User-Agent': ('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 '
-                   '(KHTML, like Gecko) Chrome/140.0 Safari/537.36 '
-                   'evolution101-link-check'),
+    'User-Agent': (
+        'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 '
+        '(KHTML, like Gecko) Chrome/140.0 Safari/537.36 '
+        'evolution101-link-check'
+    ),
     'Accept': 'image/avif,image/webp,image/png,image/*;q=0.8,*/*;q=0.5',
     'Referer': 'https://evolution101.ir/',
 }
 ATTEMPTS = 2
 TIMEOUT = 15
-WORKERS = 4        # gentle on the image server
+WORKERS = 4  # gentle on the image server
 GIVE_UP_AFTER = 4  # unreachable in a row, with no success, before skipping a host
 
 OK, BROKEN, UNREACHABLE, SKIPPED = 'ok', 'broken', 'unreachable', 'skipped'
@@ -132,8 +134,11 @@ def warn(message):
 def main():
     parser = argparse.ArgumentParser(description='Check the built site for broken links.')
     parser.add_argument('build', nargs='?', default='_build')
-    parser.add_argument('--images', action='store_true',
-                        help='check external images over the network instead of internal links')
+    parser.add_argument(
+        '--images',
+        action='store_true',
+        help='check external images over the network instead of internal links',
+    )
     args = parser.parse_args()
     root = Path(args.build).resolve()
     if not root.is_dir():
@@ -169,20 +174,26 @@ def main():
                 url = futures[future]
                 status, detail = future.result()
                 counts[status] += 1
-                print(f'[{done}/{total}] {status:<11} {url}'
-                      + (f' ({detail})' if detail else ''), flush=True)
+                print(
+                    f'[{done}/{total}] {status:<11} {url}' + (f' ({detail})' if detail else ''),
+                    flush=True,
+                )
                 if status == BROKEN:
                     for page in sorted(external_images[url]):
                         problems.append((page, url, detail))
                 elif status in (UNREACHABLE, SKIPPED):
                     host = urlsplit(url).netloc
                     not_checked[host] = not_checked.get(host, 0) + 1
-        print(f'External images on {len(pages)} pages: {counts[OK]} ok, '
-              f'{counts[BROKEN]} broken, {counts[UNREACHABLE] + counts[SKIPPED]} not checked.')
+        print(
+            f'External images on {len(pages)} pages: {counts[OK]} ok, '
+            f'{counts[BROKEN]} broken, {counts[UNREACHABLE] + counts[SKIPPED]} not checked.'
+        )
         for host, n in sorted(not_checked.items()):
-            warn(f'{n} image(s) on {host} were not checked: the server did not answer '
-                 'or refused us. That does not mean they are broken; run the check '
-                 'again later or from another network.')
+            warn(
+                f'{n} image(s) on {host} were not checked: the server did not answer '
+                'or refused us. That does not mean they are broken; run the check '
+                'again later or from another network.'
+            )
     else:
         print(f'Checked internal links on {len(pages)} pages.')
     if problems:

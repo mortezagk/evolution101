@@ -21,6 +21,7 @@ def persian_digits(value):
     text = str(value)
     return text.translate(PERSIAN_DIGIT_MAP)
 
+
 AUTHOR = 'mortezagk'
 SITENAME = 'فرگشت ۱۰۱'
 SITEURL = os.getenv('SITEURL', 'https://evolution101.ir')
@@ -35,8 +36,13 @@ def last_updated():
     date: the monthly scheduled rebuild changes nothing."""
 
     try:
-        out = subprocess.run(['git', 'log', '-1', '--format=%cs'], cwd=BASE_DIR,
-                             capture_output=True, text=True, check=True).stdout.strip()
+        out = subprocess.run(
+            ['git', 'log', '-1', '--format=%cs'],
+            cwd=BASE_DIR,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
         if out:
             return out
     except (OSError, subprocess.CalledProcessError):
@@ -94,13 +100,15 @@ PAGE_URL = '{slug}/'
 PAGE_SAVE_AS = '{slug}/index.html'
 
 # Category slugs (ch0–ch6) only mark the sidebar's open chapter; listing pages aren't built.
-CATEGORY_REGEX_SUBSTITUTIONS = [(r'^mqdmhy br frgsht$', 'ch0'),
-                                (r'^trykh hyt: nghy bh lgwh$', 'ch1'),
-                                (r'^szwkhrh: fryndhy frgsht$', 'ch2'),
-                                (r'^frgsht khurd$', 'ch3'),
-                                (r'^gwnhzyy$', 'ch4'),
-                                (r'^frgsht khln$', 'ch5'),
-                                (r"^msy'l mhm$", 'ch6')]
+CATEGORY_REGEX_SUBSTITUTIONS = [
+    (r'^mqdmhy br frgsht$', 'ch0'),
+    (r'^trykh hyt: nghy bh lgwh$', 'ch1'),
+    (r'^szwkhrh: fryndhy frgsht$', 'ch2'),
+    (r'^frgsht khurd$', 'ch3'),
+    (r'^gwnhzyy$', 'ch4'),
+    (r'^frgsht khln$', 'ch5'),
+    (r"^msy'l mhm$", 'ch6'),
+]
 
 
 MARKDOWN = {
@@ -119,6 +127,7 @@ JINJA_ENVIRONMENT = {
     'lstrip_blocks': True,
 }
 
+
 def plain_text(html, length=None):
     """Visible text of *html*, without footnote markers; cut at a word near *length*."""
 
@@ -134,14 +143,29 @@ def plain_text(html, length=None):
 PERSIAN_ALPHABET = 'آابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی'
 PERSIAN_ORDER = {letter: index for index, letter in enumerate(PERSIAN_ALPHABET)}
 # Spelling variants, and marks readers don't type.
-PERSIAN_EQUIVALENT = str.maketrans({
-    'أ': 'ا', 'إ': 'ا', 'ٱ': 'ا', 'ء': 'ا',
-    'ي': 'ی', 'ى': 'ی', 'ك': 'ک', 'ۀ': 'ه', 'ة': 'ه',
-    '\u200c': ' ',                      # zero-width non-joiner
-    '\u064b': '', '\u064c': '', '\u064d': '',   # tanwin
-    '\u064e': '', '\u064f': '', '\u0650': '',   # short vowels
-    '\u0651': '', '\u0652': '', '\u0654': '',
-})
+PERSIAN_EQUIVALENT = str.maketrans(
+    {
+        'أ': 'ا',
+        'إ': 'ا',
+        'ٱ': 'ا',
+        'ء': 'ا',
+        'ي': 'ی',
+        'ى': 'ی',
+        'ك': 'ک',
+        'ۀ': 'ه',
+        'ة': 'ه',
+        '\u200c': ' ',  # zero-width non-joiner
+        '\u064b': '',
+        '\u064c': '',
+        '\u064d': '',  # tanwin
+        '\u064e': '',
+        '\u064f': '',
+        '\u0650': '',  # short vowels
+        '\u0651': '',
+        '\u0652': '',
+        '\u0654': '',
+    }
+)
 
 
 def glossary_key(title):
@@ -151,8 +175,7 @@ def glossary_key(title):
     if not text:
         return (2, ())
     persian = text[0] in PERSIAN_ORDER
-    weights = tuple(PERSIAN_ORDER.get(ch, len(PERSIAN_ALPHABET) + ord(ch))
-                    for ch in text.lower())
+    weights = tuple(PERSIAN_ORDER.get(ch, len(PERSIAN_ALPHABET) + ord(ch)) for ch in text.lower())
     return (0 if persian else 1, weights)
 
 
@@ -173,11 +196,16 @@ def glossary_groups(pages, script='fa'):
         return glossary_key(letter)
 
     def term_key(term):
-        return (glossary_key(term.title) if script == 'fa'
-                else glossary_key(getattr(term, 'term', term.title)))
+        return (
+            glossary_key(term.title)
+            if script == 'fa'
+            else glossary_key(getattr(term, 'term', term.title))
+        )
 
-    return [(letter, sorted(items, key=term_key))
-            for letter, items in sorted(groups.items(), key=lambda kv: letter_key(kv[0]))]
+    return [
+        (letter, sorted(items, key=term_key))
+        for letter, items in sorted(groups.items(), key=lambda kv: letter_key(kv[0]))
+    ]
 
 
 def to_json(value):
@@ -187,7 +215,8 @@ def to_json(value):
 
 
 DIGGING_DATA = re.compile(
-    r'<section class="digging-data" id="([^"]+)"[^>]*>.*?<h2[^>]*>(.*?)</h2>', re.DOTALL)
+    r'<section class="digging-data" id="([^"]+)"[^>]*>.*?<h2[^>]*>(.*?)</h2>', re.DOTALL
+)
 
 
 def digging_data(articles):
@@ -259,6 +288,7 @@ def external_links_new_tab(instance):
 
 def register():
     from pelican import signals
+
     signals.content_object_init.connect(mark_latin_footnotes)
     signals.content_object_init.connect(external_links_new_tab)
 
