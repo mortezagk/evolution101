@@ -24,16 +24,17 @@
 
 ## 🛠️ Technical note
 
-Built with [Pelican](https://getpelican.com/) on Python 3.12.
+Built with [Pelican](https://getpelican.com/) on Python 3.12, managed with [uv](https://docs.astral.sh/uv/).
 
 ```bash
-python -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
-pelican content                        # build into _build/
-pelican content --listen --autoreload  # preview at localhost:8000
-python scripts/check_links.py _build   # check internal links (CI does too)
-uvx ruff check                         # lint the Python (CI does too)
+uv sync                                       # install Python and the packages in uv.lock
+uv run pelican content                        # build into _build/
+uv run pelican content --listen --autoreload  # preview at localhost:8000
+uv run python scripts/check_links.py _build   # check internal links (CI does too)
+uv run ruff check                             # lint the Python (CI does too)
 ```
+
+- Dependencies: `pyproject.toml` lists them and `uv.lock` pins them; change them with `uv add` or `uv lock --upgrade-package <name>`.
 
 - `content/chapters/NNN-*.md`: one page each (chapter digit, then position; `x00` is the cover). The address comes from `Slug`, e.g. `evo101/chapter-4/cospeciation/`.
 - `content/glossary/*.md`: one term each; set `Translated: yes` once checked.

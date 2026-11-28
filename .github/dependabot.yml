@@ -1,4 +1,4 @@
-# Dependabot version updates for Python dependencies (requirements.txt) and
+# Dependabot version updates for Python dependencies (uv.lock) and
 # the GitHub Actions used in .github/workflows.
 # Docs: https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 #
@@ -8,8 +8,8 @@
 
 version: 2
 updates:
-  - package-ecosystem: "pip" # Check for Python package updates
-    directory: "/" # Location of requirements.txt
+  - package-ecosystem: "uv" # Check for Python package updates
+    directory: "/" # Location of pyproject.toml and uv.lock
     schedule:
       interval: "monthly"
     ignore:

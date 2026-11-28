@@ -1,3 +1,21 @@
+[project]
+name = "evolution101"
+version = "0"
+description = "فرگشت ۱۰۱: the Persian translation of Understanding Evolution's Evolution 101"
+requires-python = ">=3.12"
+dependencies = [
+    "pelican[markdown]==4.12.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff==0.17.6",
+]
+
+[tool.uv]
+# A site, not a package: uv only manages the environment.
+package = false
+
 [tool.ruff]
 target-version = "py312"
 line-length = 100
