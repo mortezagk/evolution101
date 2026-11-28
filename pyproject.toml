@@ -16,6 +16,10 @@ dev = [
 [tool.uv]
 # A site, not a package: uv only manages the environment.
 package = false
+# pelican 4.12.0 caps pygments below 2.20, which has CVE-2026-4539 (ReDoS).
+# The site has no code blocks and builds identically with 2.21; drop this
+# once pelican allows pygments 2.20+.
+override-dependencies = ["pygments>=2.20"]
 
 [tool.ruff]
 target-version = "py312"
