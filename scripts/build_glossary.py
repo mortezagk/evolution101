@@ -23,8 +23,8 @@ def chapter_slugs():
     out = {}
     for f in pathlib.Path('content/chapters').glob('*.md'):
         text = f.read_text(encoding='utf-8')
-        source = re.search(r'^Source: (.+)$', text, re.M)
-        title = re.search(r'^Title: (.+)$', text, re.M)
+        source = re.search(r'^Source: (.+)$', text, re.MULTILINE)
+        title = re.search(r'^Title: (.+)$', text, re.MULTILINE)
         if source and title:
             out[source.group(1).strip().rstrip('/')] = (f.name, title.group(1).strip())
     return out
@@ -53,8 +53,8 @@ def blocks_markdown(record, terms):
             alt = block.get('alt') or block.get('caption') or record['term']
             size = ''
             if block.get('width') and block.get('height'):
-                size = ('{: width="%s" height="%s" loading="lazy" }'
-                        % (block['width'], block['height']))
+                size = (f'{{: width="{block["width"]}" height="{block["height"]}"'
+                        ' loading="lazy" }')
             out.append(f'![{alt}]({block["src"]}){size}')
             if block.get('caption'):
                 out.append(f'<div class="caption" markdown="1">{block["caption"]}</div>')
@@ -123,7 +123,8 @@ def main():
     if not path.is_file():
         sys.exit(f'Glossary data not found: {path}')
 
-    records = [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines() if line.strip()]
+    lines = path.read_text(encoding='utf-8').splitlines()
+    records = [json.loads(line) for line in lines if line.strip()]
     terms = {r['slug'] for r in records}
     chapters = chapter_slugs()
 

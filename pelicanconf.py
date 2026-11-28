@@ -122,7 +122,7 @@ JINJA_ENVIRONMENT = {
 def plain_text(html, length=None):
     """Visible text of *html*, without footnote markers; cut at a word near *length*."""
 
-    html = re.sub(r'<sup[^>]*>.*?</sup>', '', html or '', flags=re.S)
+    html = re.sub(r'<sup[^>]*>.*?</sup>', '', html or '', flags=re.DOTALL)
     text = re.sub(r'<[^>]+>', ' ', html)
     text = unescape(re.sub(r'\s+', ' ', text)).strip()
     if length and len(text) > length:
@@ -187,7 +187,7 @@ def to_json(value):
 
 
 DIGGING_DATA = re.compile(
-    r'<section class="digging-data" id="([^"]+)"[^>]*>.*?<h2[^>]*>(.*?)</h2>', re.S)
+    r'<section class="digging-data" id="([^"]+)"[^>]*>.*?<h2[^>]*>(.*?)</h2>', re.DOTALL)
 
 
 def digging_data(articles):
@@ -198,7 +198,7 @@ def digging_data(articles):
         match = DIGGING_DATA.search(article.content)
         if not match:
             continue
-        heading = re.sub(r'<sup.*?</sup>|<[^>]+>', '', match.group(2), flags=re.S)
+        heading = re.sub(r'<sup.*?</sup>|<[^>]+>', '', match.group(2), flags=re.DOTALL)
         title = unescape(heading).split(':', 1)[-1].strip()
         found.append((article, match.group(1), title))
     return found
@@ -218,7 +218,7 @@ JINJA_FILTERS = {
 
 PERSIAN_RANGE = re.compile(r'[؀-ۿ]')
 # On the <li>, so the list number moves with the text.
-FOOTNOTE_ENTRY = re.compile(r'(<li id="fn:[^"]*")(>)(.*?)(</li>)', re.S)
+FOOTNOTE_ENTRY = re.compile(r'(<li id="fn:[^"]*")(>)(.*?)(</li>)', re.DOTALL)
 
 
 def latin_footnotes(content):
@@ -227,7 +227,7 @@ def latin_footnotes(content):
     def mark(match):
         open_tag, close_bracket, body, end = match.groups()
         # The backref's English title isn't visible text.
-        visible = re.sub(r'<a class="footnote-backref".*?</a>', '', body, flags=re.S)
+        visible = re.sub(r'<a class="footnote-backref".*?</a>', '', body, flags=re.DOTALL)
         if PERSIAN_RANGE.search(visible):
             return match.group(0)
         return f'{open_tag} class="footnote-latin"{close_bracket}{body}{end}'
