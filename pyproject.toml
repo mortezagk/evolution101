@@ -20,6 +20,10 @@ package = false
 target-version = "py312"
 line-length = 100
 
+[tool.ruff.format]
+# The code is written with single quotes.
+quote-style = "single"
+
 [tool.ruff.lint]
 # pycodestyle, pyflakes, imports, pyupgrade, bugbear, simplify, refurb.
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "FURB"]

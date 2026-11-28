@@ -32,6 +32,7 @@ def chapter_slugs():
 
 def local_links(markdown, terms):
     """Point links at other glossary terms to our own pages."""
+
     def swap(match):
         text, url = match.group(1), match.group(2)
         slug = url.rstrip('/').rsplit('/', 1)[-1]
@@ -53,8 +54,7 @@ def blocks_markdown(record, terms):
             alt = block.get('alt') or block.get('caption') or record['term']
             size = ''
             if block.get('width') and block.get('height'):
-                size = (f'{{: width="{block["width"]}" height="{block["height"]}"'
-                        ' loading="lazy" }')
+                size = f'{{: width="{block["width"]}" height="{block["height"]}" loading="lazy" }}'
             out.append(f'![{alt}]({block["src"]}){size}')
             if block.get('caption'):
                 out.append(f'<div class="caption" markdown="1">{block["caption"]}</div>')
@@ -115,8 +115,9 @@ def page(record, terms, chapters):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', nargs='?', default='glossary/glossary.jsonl')
-    parser.add_argument('--force', action='store_true',
-                        help='rewrite files that already exist (loses translations)')
+    parser.add_argument(
+        '--force', action='store_true', help='rewrite files that already exist (loses translations)'
+    )
     args = parser.parse_args()
 
     path = pathlib.Path(args.source)
