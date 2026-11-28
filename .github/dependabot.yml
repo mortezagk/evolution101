@@ -11,7 +11,7 @@ updates:
   - package-ecosystem: "uv" # Check for Python package updates
     directory: "/" # Location of pyproject.toml and uv.lock
     schedule:
-      interval: "monthly"
+      interval: "quarterly"
     groups:
       pip-minor-and-patch:
         update-types:
@@ -21,7 +21,7 @@ updates:
   - package-ecosystem: "github-actions" # Keep workflow actions up to date
     directory: "/" # Scans .github/workflows
     schedule:
-      interval: "monthly"
+      interval: "quarterly"
     groups:
       actions-minor-and-patch:
         update-types:
